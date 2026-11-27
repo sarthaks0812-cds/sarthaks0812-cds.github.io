@@ -1,0 +1,17 @@
+---
+layout: archive
+title: "Teaching"
+permalink: /teaching/
+author_profile: true
+---
+
+{% include base_path %}
+
+{% assign teaching_items = site.teaching | sort: "date" | reverse %}
+{% if teaching_items.size > 0 %}
+  {% for post in teaching_items %}
+    {% include archive-single.html %}
+  {% endfor %}
+{% else %}
+  <p class="empty-note">Coming soon.</p>
+{% endif %}

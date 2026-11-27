@@ -1,0 +1,55 @@
+---
+layout: default
+---
+
+{% include base_path %}
+
+<div id="main" role="main">
+  {% include sidebar.html %}
+
+  <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
+    {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
+
+    <div class="page__inner-wrap">
+      <header>
+        {% assign category = site.project_categories | where: "key", page.category | first %}
+        {% if category %}<span class="badge">{{ category.title }}</span>{% endif %}
+        <h1 class="page__title" itemprop="headline">{{ page.title }}</h1>
+        {% if page.dates or page.context %}
+          <p class="project-meta">
+            {% if page.dates %}<i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ page.dates }}{% endif %}
+            {% if page.dates and page.context %} &middot; {% endif %}
+            {% if page.context %}{{ page.context }}{% endif %}
+          </p>
+        {% endif %}
+        {% if page.supervisor %}
+          <p class="project-meta"><i class="fa-solid fa-user-tie" aria-hidden="true"></i> {{ page.supervisor }}</p>
+        {% endif %}
+        {% if page.tools %}
+          <ul class="chip-list" aria-label="Tools used">
+            {% for tool in page.tools %}<li class="chip">{{ tool }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+      </header>
+
+      <div class="project-hero">
+        {% if page.thumbnail and page.thumbnail != "" %}
+          <img src="{{ page.thumbnail | prepend: base_path }}" alt="{{ page.title | strip_html }}">
+        {% else %}
+          <div class="media-placeholder">
+            <i class="fa-regular fa-image" aria-hidden="true"></i>
+            <span>Main picture / GIF coming soon</span>
+          </div>
+        {% endif %}
+      </div>
+
+      <section class="page__content" itemprop="text">
+        {{ content }}
+
+        {% include project-media.html %}
+
+        <a class="back-link" href="{{ base_path }}/projects/">&larr; Back to all projects</a>
+      </section>
+    </div>
+  </article>
+</div>

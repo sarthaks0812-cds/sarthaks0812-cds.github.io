@@ -1,0 +1,35 @@
+---
+layout: archive
+title: "Notes"
+permalink: /notes/
+author_profile: true
+---
+
+{% include base_path %}
+
+<p>My notes on technical topics in controls, mathematics, physics and robotics. Notes are available as web pages (with rendered equations), as PDFs, or both.</p>
+
+{% assign all_notes = site.notes | where_exp: "n", "n.draft != true" %}
+{% for topic in site.note_topics %}
+  <section class="notes-topic" id="{{ topic | slugify }}">
+    <h2>{{ topic }}</h2>
+    {% assign topic_notes = all_notes | where: "topic", topic | sort: "date" | reverse %}
+    {% if topic_notes.size > 0 %}
+      <ul class="resource-list">
+        {% for note in topic_notes %}
+          <li>
+            {% if note.pdf_only %}
+              <i class="fa-regular fa-file-pdf" aria-hidden="true"></i> <a href="{{ base_path }}{{ note.pdf }}">{{ note.title }}</a>
+            {% else %}
+              <i class="fa-regular fa-file-lines" aria-hidden="true"></i> <a href="{{ base_path }}{{ note.url }}">{{ note.title }}</a>
+              {% if note.pdf %} &middot; <a href="{{ base_path }}{{ note.pdf }}">PDF</a>{% endif %}
+            {% endif %}
+            {% if note.date %}<span class="resource-type">{{ note.date | date: "%B %Y" }}</span>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty-note">No notes yet.</p>
+    {% endif %}
+  </section>
+{% endfor %}

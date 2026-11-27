@@ -1,0 +1,24 @@
+---
+layout: archive
+title: "Projects"
+permalink: /projects/
+author_profile: true
+---
+
+{% include base_path %}
+
+<p>Click a project to see its pictures, videos, GIFs and technical documents.</p>
+
+{% for category in site.project_categories %}
+  {% assign items = site.projects | where: "category", category.key | sort: "order" %}
+  {% if items.size > 0 %}
+    <section class="project-section" id="{{ category.key }}">
+      <h2>{{ category.title }}</h2>
+      <div class="project-grid">
+        {% for project in items %}
+          {% include project-card.html %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+{% endfor %}

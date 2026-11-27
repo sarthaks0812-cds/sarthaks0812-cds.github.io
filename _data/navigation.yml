@@ -1,0 +1,22 @@
+# Links in the top menu, in order.
+main:
+  - title: "About"
+    url: /
+
+  - title: "News"
+    url: /news/
+
+  - title: "Projects"
+    url: /projects/
+
+  - title: "Publications & Talks"
+    url: /publications/
+
+  - title: "Teaching"
+    url: /teaching/
+
+  - title: "Notes"
+    url: /notes/
+
+  - title: "CV"
+    url: /cv/
