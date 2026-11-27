@@ -1,0 +1,25 @@
+{% include base_path %}
+<article class="project-card">
+  <a class="project-card__link" href="{{ base_path }}{{ project.url }}">
+    <div class="project-card__media">
+      {% if project.thumbnail and project.thumbnail != "" %}
+        {% if project.thumbnail contains "://" %}{% assign thumb = project.thumbnail %}{% else %}{% assign thumb = project.thumbnail | prepend: base_path %}{% endif %}
+        <img src="{{ thumb }}" alt="{{ project.title | strip_html }}" loading="lazy">
+      {% else %}
+        <div class="media-placeholder">
+          <i class="fa-regular fa-image" aria-hidden="true"></i>
+          <span>Picture / GIF coming soon</span>
+        </div>
+      {% endif %}
+    </div>
+    <div class="project-card__body">
+      <h3 class="project-card__title">{{ project.title }}</h3>
+      {% if project.dates %}<p class="project-card__dates"><i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ project.dates }}</p>{% endif %}
+      {% if project.tools %}
+        <ul class="chip-list" aria-label="Tools used">
+          {% for tool in project.tools %}<li class="chip">{{ tool }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+  </a>
+</article>

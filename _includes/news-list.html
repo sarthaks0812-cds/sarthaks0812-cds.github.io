@@ -1,0 +1,10 @@
+{% comment %} Renders news items. Pass limit=N to show only the newest N. {% endcomment %}
+{% assign news_limit = include.limit | default: 1000 %}
+<ul class="news-list">
+  {% for item in site.data.news limit: news_limit %}
+    <li class="news-item">
+      <time>{{ item.date }}</time>
+      <div>{{ item.text | markdownify }}</div>
+    </li>
+  {% endfor %}
+</ul>

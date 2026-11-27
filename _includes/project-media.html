@@ -1,0 +1,73 @@
+{% comment %}
+  Media sections for a project page. Everything is read from the project's
+  front matter (gallery, videos, documents, links). An empty list shows a
+  "coming soon" placeholder, so each section is ready to fill in later.
+{% endcomment %}
+{% include base_path %}
+
+<h2 id="gallery">Pictures &amp; GIFs</h2>
+{% if page.gallery and page.gallery.size > 0 %}
+  <div class="gallery-grid">
+    {% for item in page.gallery %}
+      {% if item.image contains "://" %}{% assign src = item.image %}{% else %}{% assign src = item.image | prepend: base_path %}{% endif %}
+      <figure>
+        <a href="{{ src }}"><img src="{{ src }}" alt="{{ item.caption | default: page.title | strip_html }}" loading="lazy"></a>
+        {% if item.caption %}<figcaption>{{ item.caption }}</figcaption>{% endif %}
+      </figure>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="media-placeholder">
+    <i class="fa-regular fa-images" aria-hidden="true"></i>
+    <span>Pictures and GIFs coming soon</span>
+  </div>
+{% endif %}
+
+<h2 id="videos">Videos</h2>
+{% if page.videos and page.videos.size > 0 %}
+  {% for video in page.videos %}
+    {% if video.youtube %}
+      <div class="video-embed">
+        <iframe src="https://www.youtube-nocookie.com/embed/{{ video.youtube }}" title="{{ video.title | default: page.title | strip_html }}" loading="lazy" allowfullscreen></iframe>
+      </div>
+    {% elsif video.file %}
+      <div class="video-embed">
+        <video controls preload="metadata" src="{{ video.file | prepend: base_path }}"></video>
+      </div>
+    {% endif %}
+    {% if video.url %}
+      <p><a href="{{ video.url }}"><i class="fa-solid fa-play" aria-hidden="true"></i> {{ video.title | default: "Watch video" }}</a></p>
+    {% elsif video.title %}
+      <p>{{ video.title }}</p>
+    {% endif %}
+  {% endfor %}
+{% else %}
+  <div class="media-placeholder">
+    <i class="fa-solid fa-film" aria-hidden="true"></i>
+    <span>Videos coming soon</span>
+  </div>
+{% endif %}
+
+<h2 id="documents">Technical documents &amp; presentations</h2>
+{% if page.documents and page.documents.size > 0 %}
+  <ul class="resource-list">
+    {% for doc in page.documents %}
+      {% if doc.url contains "://" %}{% assign href = doc.url %}{% else %}{% assign href = doc.url | prepend: base_path %}{% endif %}
+      <li><i class="fa-regular fa-file-lines" aria-hidden="true"></i> <a href="{{ href }}">{{ doc.title }}</a>{% if doc.type %}<span class="resource-type">{{ doc.type }}</span>{% endif %}</li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <div class="media-placeholder">
+    <i class="fa-regular fa-file-powerpoint" aria-hidden="true"></i>
+    <span>Reports, papers and slides coming soon</span>
+  </div>
+{% endif %}
+
+{% if page.links and page.links.size > 0 %}
+  <h2 id="links">Links</h2>
+  <ul class="resource-list">
+    {% for link in page.links %}
+      <li><i class="fa-solid fa-link" aria-hidden="true"></i> <a href="{{ link.url }}">{{ link.title }}</a></li>
+    {% endfor %}
+  </ul>
+{% endif %}
