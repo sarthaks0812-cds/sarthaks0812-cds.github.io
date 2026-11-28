@@ -333,3 +333,12 @@
     text-align: center;
   }
 }
+
+/* Card picture shown whole (no cropping), e.g. for plots: set thumbnail_fit: contain */
+.project-card__media--contain {
+  background-color: #fff;
+
+  img {
+    object-fit: contain;
+  }
+}

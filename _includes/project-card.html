@@ -1,7 +1,7 @@
 {% include base_path %}
 <article class="project-card">
   <a class="project-card__link" href="{{ base_path }}{{ project.url }}">
-    <div class="project-card__media">
+    <div class="project-card__media{% if project.thumbnail_fit == "contain" %} project-card__media--contain{% endif %}">
       {% if project.thumbnail and project.thumbnail != "" %}
         {% if project.thumbnail contains "://" %}{% assign thumb = project.thumbnail %}{% else %}{% assign thumb = project.thumbnail | prepend: base_path %}{% endif %}
         <img src="{{ thumb }}" alt="{{ project.title | strip_html }}" loading="lazy">

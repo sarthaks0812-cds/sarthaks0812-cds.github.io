@@ -10,7 +10,8 @@ tools:
   - "Simulink"
   - "LMI"
   - "H-infinity control"
-thumbnail: ""   # card picture / GIF; blank shows a placeholder
+thumbnail: "/images/projects/lmi-hinf-active-suspension/passive-vs-active-response.png"   # card picture / GIF; blank shows a placeholder
+thumbnail_fit: contain   # contain = show the whole picture on the card; leave blank to fill/crop the card
 excerpt: "Quarter-car active suspension controlled by an LMI-based H-infinity controller."
 
 # ---------------------------------------------------------------------------
