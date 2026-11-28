@@ -10,7 +10,8 @@ tools:
   - "Simscape Multibody"
   - "SolidWorks"
   - "UART"
-thumbnail: ""   # card picture / GIF; blank shows a placeholder
+thumbnail: "/images/projects/caregiver-autism-robot/carat-robot-labelled.png"   # card picture / GIF; blank shows a placeholder
+thumbnail_fit: contain   # contain = show the whole picture on the card; leave blank to fill/crop the card
 excerpt: "Wheeled dual-arm mobile social robot for children with autism spectrum disorder; granted Indian patent."
 links:
   - title: "Patent document (Indian Patent No. 579221)"
