@@ -314,3 +314,22 @@
   color: var(--global-text-color-light);
   font-style: italic;
 }
+
+/* ---------- Single figures inside page text ---------- */
+.figure-single {
+  max-width: 760px;
+  margin: 1em auto 1.5em;
+
+  img {
+    width: 100%;
+    border-radius: 6px;
+    border: 1px solid var(--global-border-color);
+  }
+
+  figcaption {
+    margin-top: 0.4em;
+    font-size: $type-size-6;
+    color: var(--global-text-color-light);
+    text-align: center;
+  }
+}
