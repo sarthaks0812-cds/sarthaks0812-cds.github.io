@@ -42,7 +42,7 @@ redirect_from:
 <div class="entry__head"><h3 class="entry__title">Indian Institute of Technology Bombay (Continuum Dynamics and Control Lab)</h3><span class="entry__date">February 2025 – July 2026</span></div>
 <p class="entry__sub">Junior Research Fellow &middot; Mumbai, India &middot; Supervisor: Prof. Vivek Natarajan</p>
 
-- Developed a MATLAB-based FEM model of 1D Euler–Bernoulli beams using the Galerkin method and Hermite elements, predicting natural frequencies within 0.1% of analytical values and estimating experimental modal participation factors.
+- Developed a MATLAB-based FEM model of 1D Euler–Bernoulli beams using the Galerkin method and Hermite elements, predicting natural frequencies within 0.1% of analytical values and estimating simulation-based modal participation factors.
 - Integrated Micro-Epsilon laser displacement sensors with NI CompactRIO and LabVIEW for real-time vibration monitoring; identified elastic and damping properties through FFT-based frequency estimation on time-domain sensor data.
 - Selected a 100:1 harmonic-drive reducer to resolve motor-load inertia mismatch, achieving an inertia ratio below 20, improving holding stiffness, and reducing costs by 67%.
 - Characterized PWM and motor-control pulse signals using digital oscilloscopes, measuring switching frequency, duty cycle, pulse width, and timing consistency to troubleshoot actuator interfaces and verify control signal integrity.

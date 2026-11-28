@@ -144,9 +144,9 @@ Its eigenvalues are the squared natural frequencies $$\omega_r^2$$, and its eige
 
 ### 4. Validation against the analytical solution
 
-The values of $$\beta L$$ were computed with the analytical frequency equation and with the FEM model for $$n$$ elements, and compared with Laura [1]. In this test case the tip mass $$M_0$$ is 2.6 times the total mass of the beam. The first five modes:
+The values of $$\beta L$$ were computed with the analytical frequency equation and with the FEM model for $$n$$ elements, and compared with the reference values of Laura et al. [1]. In this test case the tip mass $$M_0$$ is 2.6 times the total mass of the beam. The first five modes:
 
-| Mode | Laura [1] | Analytical | FEM ($$n=5$$) | FEM ($$n=100$$) | FEM ($$n=500$$) |
+| Mode | Laura et al. [1] | Analytical | FEM ($$n=5$$) | FEM ($$n=100$$) | FEM ($$n=500$$) |
 |---|---|---|---|---|---|
 | $$(\beta L)_1$$ | 1.01412844 | 1.01412841 | 1.01412849 | 1.01412843 | 1.01414171 |
 | $$(\beta L)_2$$ | 3.97037033 | 3.97037030 | 3.97088716 | 3.97037032 | 3.97037388 |
@@ -156,7 +156,7 @@ The values of $$\beta L$$ were computed with the analytical frequency equation a
 
 With only 5 elements, the error grows with mode number, to about 1.3% for the fifth mode. With 100 elements, all five modes agree with the analytical values to better than 0.0001%.
 
-[1] Laura, P. A. A. *(full reference to be added)*
+[1] P. A. A. Laura, J. L. Pombo and E. A. Susemihl, "A note on the vibrations of a clamped-free beam with a mass at the free end," *Journal of Sound and Vibration*, vol. 37, no. 2, pp. 161–168, 1974.
 
 ### 5. Modal participation factors and ranking of modes
 
