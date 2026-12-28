@@ -114,7 +114,7 @@ $$
 
 where $$\omega$$ is positive while the drum winds cable in.
 
-<details markdown="1">
+<details markdown="block">
 <summary><strong>Notation</strong></summary>
 
 | Symbol | Meaning |

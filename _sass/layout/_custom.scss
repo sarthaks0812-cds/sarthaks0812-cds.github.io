@@ -342,3 +342,43 @@
     object-fit: contain;
   }
 }
+
+/* ---------- Expandable sections (proofs, notation, background) ---------- */
+.page__content details {
+  margin: 0.8em 0 1.4em;
+  padding: 0.4em 1em;
+  border-left: 3px solid var(--global-base-color);
+  background-color: var(--global-thead-color);
+  border-radius: 0 6px 6px 0;
+
+  summary {
+    cursor: pointer;
+    padding: 0.2em 0;
+    color: var(--global-link-color);
+  }
+
+  &[open] summary {
+    margin-bottom: 0.6em;
+  }
+}
+
+/* Wide tables scroll sideways on small screens */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 1em;
+
+  table {
+    font-size: $type-size-6;
+  }
+
+  th,
+  td {
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  td:first-child {
+    text-align: left;
+  }
+}
